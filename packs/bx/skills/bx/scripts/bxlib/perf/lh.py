@@ -15,6 +15,7 @@ import re
 import secrets
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -271,15 +272,43 @@ def _profile_unused(real: str) -> tuple[bool, str]:
         if udds and os.path.realpath(udds[-1]) == real:
             return False, f"process {pid} still uses it"
     if unreadable:
-        return False, f"{unreadable} process(es) of this user could not be inspected"
+        held, why = _singleton_held(real)
+        if held is not False:
+            return False, why or f"{unreadable} process(es) of this user could not be inspected"
     return True, ""
+
+
+def _singleton_held(real: str) -> tuple[bool | None, str]:
+    """Whether a Chrome holds the profile, from its SingletonLock link ("<host>-<pid>"); None means unknown.
+
+    Chrome keeps this link in every user data dir it has open, so it proves non-use without reading other
+    processes. No link, or a link to a dead pid on this host, means no Chrome holds the profile."""
+    try:
+        target = os.readlink(os.path.join(real, "SingletonLock"))
+    except FileNotFoundError:
+        return False, ""
+    except OSError as exc:
+        return None, f"profile lock unreadable ({exc.strerror})"
+    host, sep, pid_s = target.rpartition("-")
+    if not sep or not pid_s.isdigit() or int(pid_s) <= 0:
+        return None, "profile lock has an unknown format"
+    if host != socket.gethostname():
+        return None, "profile lock belongs to another host"
+    try:
+        os.kill(int(pid_s), 0)
+    except ProcessLookupError:
+        return False, ""
+    except OSError:
+        pass
+    return True, f"process {pid_s} holds the profile lock"
 
 
 def reap_stale_profiles(ctx: PerfContext) -> list[str]:
     """Delete a baseline profile dir only with positive ownership AND proven non-use; otherwise keep and report.
 
     Positive ownership: a readable owner record, a free owner lock and an owner process that is gone (pid plus start
-    time). Proven non-use: no process uses the dir and no process of this user was unreadable. Never signals a
+    time). Proven non-use: no process uses the dir, and either every process of this user was readable or the
+    profile has no live Chrome SingletonLock. Never signals a
     process. Returns one note per kept directory (also printed to stderr)."""
     kept: list[str] = []
     tmp_root = ident_tmp_dir(ctx)

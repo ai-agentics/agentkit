@@ -5,6 +5,7 @@ import json
 import os
 import re
 import signal
+import socket
 import subprocess
 import sys
 import threading
@@ -548,6 +549,14 @@ class TestPerfOrchestration(unittest.TestCase):
         nostart = self._stale(tmp_dir, "nostart", json.dumps({"pid": 999999, "start_time": None}))
         unreadable = self._stale(tmp_dir, "unreadable", dead)
         provable = self._stale(tmp_dir, "provable", dead)
+        host = socket.gethostname()
+        os.symlink(f"{host}-{os.getpid()}", unreadable / "SingletonLock")   # a live Chrome would hold this
+        os.symlink(f"{host}-{os.getpid()}", provable / "SingletonLock")
+        unlocked = self._stale(tmp_dir, "unlocked", dead)                    # no Chrome holds it
+        dead_lock = self._stale(tmp_dir, "deadlock", dead)
+        os.symlink(f"{host}-999999", dead_lock / "SingletonLock")            # crashed Chrome left a stale link
+        foreign = self._stale(tmp_dir, "foreignlock", dead)
+        os.symlink("another-host.example-123", foreign / "SingletonLock")
         impossible = [self._stale(tmp_dir, f"imp{i}", rec) for i, rec in enumerate((
             json.dumps({"pid": 0, "start_time": 0}), json.dumps({"pid": -5, "start_time": 1.0}),
             json.dumps({"pid": 999999, "start_time": 0}), json.dumps({"pid": 999999, "start_time": -1.0}),
@@ -563,7 +572,10 @@ class TestPerfOrchestration(unittest.TestCase):
                     mock.patch("sys.stderr"):
                 kept = lh.reap_stale_profiles(ctx)
             self.assertTrue(no_owner.is_dir() and garbage.is_dir() and nostart.is_dir(), kept)
-            self.assertTrue(unreadable.is_dir() and provable.is_dir(), "unreadable process means unknown, not unused")
+            self.assertTrue(unreadable.is_dir() and provable.is_dir(), "unreadable process plus a live profile lock: kept")
+            self.assertTrue(foreign.is_dir(), "a lock from another host is unknown: kept")
+            self.assertFalse(unlocked.exists(), "no profile lock proves no Chrome holds it, even with an unreadable process")
+            self.assertFalse(dead_lock.exists(), "a lock naming a dead pid proves no Chrome holds it")
             self.assertGreaterEqual(len(kept), 5, kept)
             # positive ownership (dead owner, free lock) and proven non-use (no process uses it): deleted
             with mock.patch.object(lh, "all_pids", lambda: [os.getpid()]), \
@@ -575,7 +587,7 @@ class TestPerfOrchestration(unittest.TestCase):
             self.assertGreaterEqual(len(kept), 3 + len(impossible), kept)
             self.assertTrue(all(d.is_dir() for d in impossible), "impossible owner records are kept, never trusted as dead")
         finally:
-            for d in (no_owner, garbage, nostart, unreadable, provable, *impossible):
+            for d in (no_owner, garbage, nostart, unreadable, provable, unlocked, dead_lock, foreign, *impossible):
                 shutil.rmtree(d, ignore_errors=True)
 
     def test_concurrent_runs_and_reaper_owner_lock(self) -> None:
