@@ -320,7 +320,8 @@ def verify_owner(identity: Identity, allow_headless: bool = False) -> Ownership:
     if bad:
         return Ownership(False, "port_conflict", min(pids), f"listener on non-loopback address {bad[0]}")
     if len(pids) > 1:
-        return Ownership(False, "port_conflict", min(pids), f"several processes listen on port {identity.port}")
+        who = ", ".join(f"{p} {os.path.basename(pidpath(p) or '?')} on {a}" for p, a in sorted(set(ls)))
+        return Ownership(False, "port_conflict", min(pids), f"several processes listen on port {identity.port}: {who}")
     pid = next(iter(pids))
     path = pidpath(pid)
     if path is None:

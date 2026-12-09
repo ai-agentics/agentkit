@@ -36,3 +36,10 @@ jobs:
           echo "using $app"
       - name: Unit tests (headless, disposable profiles, mock keychain; no signed-in profile needed)
         run: packs/bx/tests/run.sh
+      - name: On failure, list listeners on the test ports
+        if: failure()
+        run: |
+          /usr/sbin/lsof -nP -iTCP:9500-9599 -sTCP:LISTEN || true
+          for p in $(/usr/sbin/lsof -nP -t -iTCP:9500-9599 -sTCP:LISTEN 2>/dev/null | sort -u); do
+            ps -o pid=,ppid=,lstart=,command= -p "$p" | cut -c1-300 || true
+          done
