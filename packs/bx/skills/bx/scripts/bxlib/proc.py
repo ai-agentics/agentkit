@@ -19,6 +19,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 from dataclasses import dataclass
 
 from . import contract
@@ -311,6 +312,13 @@ class Ownership:
 def verify_owner(identity: Identity, allow_headless: bool = False) -> Ownership:
     try:
         ls = listeners(identity.port)
+        # A spawning helper can briefly inherit Chrome's listening socket. Never
+        # ignore it: wait for a fresh, unambiguous snapshot or fail closed.
+        for delay in (0.1, 0.2, 0.4, 0.8):
+            if len({p for p, _ in ls}) <= 1 or any(a not in LOOPBACK for _, a in ls):
+                break
+            time.sleep(delay)
+            ls = listeners(identity.port)
     except ProcUnknown as exc:
         return Ownership(False, "unknown", reason=str(exc))
     if not ls:
