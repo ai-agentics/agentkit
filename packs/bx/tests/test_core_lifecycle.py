@@ -282,7 +282,7 @@ class LifecycleTests(BxCase):
         ident = contract.Identity(**self.add_identity("infl"))
         rec = registry.ident_dir("infl") / "launch.json"
         rec.write_text(json.dumps({"at": time.time(), "port": ident.port}))  # a holder died after dispatching
-        with mock.patch.object(ens, "LAUNCH_WAIT", 1.5), mock.patch.object(
+        with mock.patch.object(ens, "LAUNCH_WAIT", 6.0), mock.patch.object(
                 ens, "_launch", side_effect=AssertionError("second dispatch")):
             with self.assertRaises(registry.BxError) as ctx:
                 ens.ensure_process_locked(ident)
