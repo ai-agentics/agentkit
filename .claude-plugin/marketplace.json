@@ -1,0 +1,47 @@
+{
+  "name": "agentkit",
+  "owner": {
+    "name": "ai-agentics"
+  },
+  "metadata": {
+    "description": "Small, sharp skills for coding agents, for Claude Code and GitHub Copilot CLI.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "bx",
+      "source": "./packs/bx",
+      "description": "bx: browser control for coding agents. Signed-in Chrome profiles per identity, one-call typed page reads, tab leases, human sign-in handoff, and performance audits (Lighthouse, traces).",
+      "version": "0.1.0",
+      "license": "MIT",
+      "category": "development"
+    },
+    {
+      "name": "kabu",
+      "source": "./packs/kabu",
+      "description": "Reach yourself on your phone from your coding agent: notifications, approvals, choices and typed replies, session progress, and Kabu's MCP tools.",
+      "version": "2.8.0",
+      "author": {
+        "name": "NexAI Tech",
+        "url": "https://usekabu.com"
+      },
+      "homepage": "https://usekabu.com",
+      "license": "MIT",
+      "keywords": ["notifications", "approvals", "human-in-the-loop", "mobile", "live-activity", "mcp"],
+      "category": "productivity"
+    },
+    {
+      "name": "agentkit-setup",
+      "source": "./packs/setup",
+      "description": "Install and use agentkit with Claude Code, GitHub Copilot CLI and pi: marketplace or full kit, where skills land, launch shims, your own skills, private overlays, secrets and troubleshooting.",
+      "version": "0.1.0",
+      "author": {
+        "name": "ai-agentics"
+      },
+      "homepage": "https://github.com/ai-agentics/agentkit",
+      "license": "MIT",
+      "keywords": ["agentkit", "setup", "skills"],
+      "category": "development"
+    }
+  ]
+}

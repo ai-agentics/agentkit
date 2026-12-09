@@ -1,0 +1,5 @@
+<!doctype html><title>Shadow</title><body><div id="host"></div>
+<script>
+const root = document.getElementById('host').attachShadow({mode: 'open'});
+root.innerHTML = '<div>inside shadow: SHADOW-TOKEN</div>';
+</script>

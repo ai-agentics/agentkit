@@ -1,0 +1,22 @@
+- heading "Wizard: step 2 of 3" [level=1, ref=e1]
+- listbox "Pick" [orientation=vertical, ref=e2]
+  - option "Alpha" [selected, ref=e3]
+  - option "Be=ta" [ref=e4]
+    - option "Nested ~ \"deep\" [x]" [selected, ref=e5]
+- textbox "" [ref=e6]: = weird ~ value
+- textbox "Name" [ref=e7]: 
+- textbox "Padded" [ref=e8]:  lead and trail 
+- combobox [expanded=true, ref=e9]: Standard
+- button "日本語 ボタン ☃" [ref=e10]
+- Iframe "Payment frame" [ref=e11]
+  - button "Pay \"now\"" [ref=e12]
+- link "𝒰𝓃𝒾𝒸ℴ𝒹ℯ" [ref=e13]
+- StaticText "plain text, no ref"
+- paragraph: some paragraph text
+- generic [ref=e14] clickable [cursor:pointer]
+- generic "x" [disabled, ref=e15] clickable
+- button "tab\tchar" [ref=e16]
+- link "back\\slash" [ref=e17]: C:\path
+- combobox [expanded=false, ref=e18] hint="name:s": Standard
+- generic "dup" [ref=e19] hint="in:Blue \"mug\" $12" clickable [cursor:pointer]
+- button "Buy" [ref=e20] hint=" padded "

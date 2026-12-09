@@ -1,0 +1,38 @@
+{
+  "scopes": {
+    "w": ["*"],
+    "p": [],
+    "a": ["*"]
+  },
+  "session": [],
+  "vendor_default": [],
+  "global_skill_dirs": [
+    "~/.agents/skills",
+    "~/.claude/skills"
+  ],
+  "command_dirs": [
+    "~/.claude/commands",
+    "~/.pi/agent/prompts"
+  ],
+  "bin_dir": "~/.local/bin",
+  "secrets_dir": "~/.config/secrets",
+  "harnesses": {
+    "cop": {
+      "alias": "cop",
+      "cmd": ["copilot"],
+      "flag": "--plugin-dir"
+    },
+    "cc": {
+      "alias": "cc",
+      "cmd": ["claude"],
+      "flag": "--plugin-dir"
+    },
+    "pi": {
+      "alias": "pi",
+      "cmd": ["pi"],
+      "flag": "--skill",
+      "target": "skills"
+    }
+  },
+  "env_file": "~/.config/agentkit/env"
+}

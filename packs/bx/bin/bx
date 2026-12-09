@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Browser control plane CLI (skills/bx/scripts/bx)
+root="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec "$root/skills/bx/scripts/bx" "$@"

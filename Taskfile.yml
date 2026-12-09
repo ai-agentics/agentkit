@@ -1,0 +1,80 @@
+# agentkit facade. Run from anywhere with `ak <task>` (a shim for `task -d <this repo>`), or `task <task>` here.
+#   ak                          list tasks
+#   ak install                  fresh machine: vendor packs, links, shims, doctor
+#   ak list SCOPE=w             packs and skills (p = kit only, w/a = kit + overlays)
+#   ak new SKILL=mytools/x DESC="what and when"      (an overlay pack: SKILL=acme:acme-ops/x)
+#   ak overlay NAME=acme URL=<git url>         clone a private or employer overlay next to this repo and link it
+#   ak check [PACK=bx] [RUN=1]
+# Launch agents with the shims `ak install` writes: cop-w, cc-p, pi-a ... [packs...] [-- harness args].
+version: '3'
+
+silent: true
+
+vars:
+  AK: uv run --quiet --script "{{.TASKFILE_DIR}}/tools/ak.py"
+  CHECK: uv run --quiet --script "{{.TASKFILE_DIR}}/tools/check.py"
+
+tasks:
+  default:
+    cmds:
+      - task -d "{{.TASKFILE_DIR}}" --list
+
+  install:
+    desc: Set up this machine (vendor packs, user-level skills + commands, bin tools, shims) and run doctor
+    cmds: ['{{.AK}} install']
+
+  update:
+    desc: Pull every agentkit repo, then install
+    cmds: ['{{.AK}} update']
+
+  link:
+    desc: Refresh user-level links and shims only (DRY=1 to preview)
+    cmds: ['{{.AK}} link {{if .DRY}}--dry-run{{end}}']
+
+  vendor:
+    desc: Rebuild vendor/ packs from vendor.lock.json
+    cmds: ['{{.AK}} vendor']
+
+  doctor:
+    desc: Check tools, harnesses, links, duplicate skills and secrets
+    cmds: ['{{.AK}} doctor']
+
+  test:
+    desc: Portable tests (Linux and macOS, no browser, no network)
+    cmds:
+      - 'uv run --quiet --script "{{.TASKFILE_DIR}}/tools/test_ak.py"'
+      - 'uv run --quiet --script "{{.TASKFILE_DIR}}/tools/test_check.py"'
+      - 'uv run --quiet --script "{{.TASKFILE_DIR}}/tools/check.py"'
+
+  test-packs:
+    desc: Each pack's own suite (packs/*/tests/run.sh, run with its own shebang). The bx suite needs macOS, Chrome, Node 22+ and Bun
+    cmds:
+      - |
+        for t in "{{.TASKFILE_DIR}}"/packs/*/tests/run.sh; do
+          [ -x "$t" ] || continue
+          if [ "$(uname)" != Darwin ]; then echo "skip $t: pack suites need macOS"; continue; fi
+          echo "== $t"; "$t" || exit 1
+        done
+
+  list:
+    desc: Packs and skills (SCOPE=w|p|a)
+    cmds: ['{{.AK}} list {{if .SCOPE}}{{shellQuote .SCOPE}}{{end}}']
+
+  dirs:
+    desc: Plugin dirs for a scope, one per line (SCOPE=w PACKS="briefing slack"); cron jobs use this
+    requires: {vars: [SCOPE]}
+    cmds: ['{{.AK}} dirs {{shellQuote .SCOPE}}{{range (splitList " " (default "" .PACKS))}}{{if .}} {{shellQuote .}}{{end}}{{end}}']
+
+  new:
+    desc: Scaffold a skill (SKILL=<pack>/<name> or <overlay>:<pack>/<name> DESC="..."); lists similar skills first
+    requires: {vars: [SKILL, DESC]}
+    cmds: ['uv run --quiet --script "{{.TASKFILE_DIR}}/tools/new_skill.py" {{shellQuote .SKILL}} -d {{shellQuote .DESC}} --root "{{.TASKFILE_DIR}}" {{if .FORCE}}--force{{end}}']
+
+  check:
+    desc: Lint every skill against the authoring rules (PACK=name, RUN=1 also runs each script's --help)
+    cmds: ['{{.CHECK}} {{if .PACK}}--pack {{shellQuote .PACK}}{{end}} {{if .RUN}}--run{{end}}']
+
+  overlay:
+    desc: Clone an overlay repo next to this one and link it (NAME=acme URL=<git url> [DIR=path])
+    requires: {vars: [NAME, URL]}
+    cmds: ['{{.AK}} overlay {{shellQuote .NAME}} {{shellQuote .URL}} {{if .DIR}}--dir {{shellQuote .DIR}}{{end}}']

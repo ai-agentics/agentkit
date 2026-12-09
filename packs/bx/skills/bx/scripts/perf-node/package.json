@@ -1,0 +1,12 @@
+{
+  "name": "bx-perf-node",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "agent-browser": "0.45.0",
+    "chrome-devtools-mcp": "1.15.0",
+    "lighthouse": "13.7.0",
+    "puppeteer-core": "26.0.0"
+  }
+}

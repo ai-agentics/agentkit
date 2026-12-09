@@ -1,0 +1,244 @@
+- banner
+  - navigation "Main" [ref=e65]
+    - link "Category 1" [ref=e70]
+    - link "Category 2" [ref=e71]
+    - link "Category 3" [ref=e72]
+    - link "Category 4" [ref=e73]
+    - link "Category 5" [ref=e74]
+    - link "Category 6" [ref=e75]
+    - link "Category 7" [ref=e76]
+    - link "Category 8" [ref=e77]
+    - link "Category 9" [ref=e78]
+    - link "Category 10" [ref=e79]
+    - link "Category 11" [ref=e80]
+    - link "Category 12" [ref=e81]
+    - link "Category 13" [ref=e82]
+    - link "Category 14" [ref=e83]
+    - link "Category 15" [ref=e84]
+  - search
+    - textbox "Search products" [ref=e85]
+    - button "Go" [ref=e86]
+- main
+  - heading "Results for mug" [level=1, ref=e66]
+  - list
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 1 \"special\" edition" [ref=e90]
+      - StaticText " $6.99"
+      - button "Add 1" [ref=e91]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 2 \"special\" edition" [ref=e92]
+      - StaticText " $7.99"
+      - button "Add 2" [ref=e93]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 3 \"special\" edition" [ref=e94]
+      - StaticText " $8.99"
+      - button "Add 3" [ref=e95]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 4 \"special\" edition" [ref=e96]
+      - StaticText " $9.99"
+      - button "Add 4" [ref=e97]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 5 \"special\" edition" [ref=e98]
+      - StaticText " $10.99"
+      - button "Add 5" [ref=e99]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 6 \"special\" edition" [ref=e100]
+      - StaticText " $11.99"
+      - button "Add 6" [ref=e101]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 7 \"special\" edition" [ref=e102]
+      - StaticText " $12.99"
+      - button "Add 7" [ref=e103]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 8 \"special\" edition" [ref=e104]
+      - StaticText " $13.99"
+      - button "Add 8" [ref=e105]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 9 \"special\" edition" [ref=e106]
+      - StaticText " $5.99"
+      - button "Add 9" [ref=e107]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 10 \"special\" edition" [ref=e108]
+      - StaticText " $6.99"
+      - button "Add 10" [ref=e109]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 11 \"special\" edition" [ref=e110]
+      - StaticText " $7.99"
+      - button "Add 11" [ref=e111]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 12 \"special\" edition" [ref=e112]
+      - StaticText " $8.99"
+      - button "Add 12" [ref=e113]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 13 \"special\" edition" [ref=e114]
+      - StaticText " $9.99"
+      - button "Add 13" [ref=e115]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 14 \"special\" edition" [ref=e116]
+      - StaticText " $10.99"
+      - button "Add 14" [ref=e117]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 15 \"special\" edition" [ref=e118]
+      - StaticText " $11.99"
+      - button "Add 15" [ref=e119]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 16 \"special\" edition" [ref=e120]
+      - StaticText " $12.99"
+      - button "Add 16" [ref=e121]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 17 \"special\" edition" [ref=e122]
+      - StaticText " $13.99"
+      - button "Add 17" [ref=e123]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 18 \"special\" edition" [ref=e124]
+      - StaticText " $5.99"
+      - button "Add 18" [ref=e125]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 19 \"special\" edition" [ref=e126]
+      - StaticText " $6.99"
+      - button "Add 19" [ref=e127]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 20 \"special\" edition" [ref=e128]
+      - StaticText " $7.99"
+      - button "Add 20" [ref=e129]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 21 \"special\" edition" [ref=e130]
+      - StaticText " $8.99"
+      - button "Add 21" [ref=e131]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 22 \"special\" edition" [ref=e132]
+      - StaticText " $9.99"
+      - button "Add 22" [ref=e133]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 23 \"special\" edition" [ref=e134]
+      - StaticText " $10.99"
+      - button "Add 23" [ref=e135]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 24 \"special\" edition" [ref=e136]
+      - StaticText " $11.99"
+      - button "Add 24" [ref=e137]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 25 \"special\" edition" [ref=e138]
+      - StaticText " $12.99"
+      - button "Add 25" [ref=e139]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 26 \"special\" edition" [ref=e140]
+      - StaticText " $13.99"
+      - button "Add 26" [ref=e141]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 27 \"special\" edition" [ref=e142]
+      - StaticText " $5.99"
+      - button "Add 27" [ref=e143]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 28 \"special\" edition" [ref=e144]
+      - StaticText " $6.99"
+      - button "Add 28" [ref=e145]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 29 \"special\" edition" [ref=e146]
+      - StaticText " $7.99"
+      - button "Add 29" [ref=e147]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 30 \"special\" edition" [ref=e148]
+      - StaticText " $8.99"
+      - button "Add 30" [ref=e149]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 31 \"special\" edition" [ref=e150]
+      - StaticText " $9.99"
+      - button "Add 31" [ref=e151]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 32 \"special\" edition" [ref=e152]
+      - StaticText " $10.99"
+      - button "Add 32" [ref=e153]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 33 \"special\" edition" [ref=e154]
+      - StaticText " $11.99"
+      - button "Add 33" [ref=e155]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 34 \"special\" edition" [ref=e156]
+      - StaticText " $12.99"
+      - button "Add 34" [ref=e157]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 35 \"special\" edition" [ref=e158]
+      - StaticText " $13.99"
+      - button "Add 35" [ref=e159]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 36 \"special\" edition" [ref=e160]
+      - StaticText " $5.99"
+      - button "Add 36" [ref=e161]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 37 \"special\" edition" [ref=e162]
+      - StaticText " $6.99"
+      - button "Add 37" [ref=e163]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 38 \"special\" edition" [ref=e164]
+      - StaticText " $7.99"
+      - button "Add 38" [ref=e165]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 39 \"special\" edition" [ref=e166]
+      - StaticText " $8.99"
+      - button "Add 39" [ref=e167]
+    - listitem [level=1]
+      - ListMarker "• "
+      - link "Mug model 40 \"special\" edition" [ref=e168]
+      - StaticText " $9.99"
+      - button "Add 40" [ref=e169]
+  - form
+    - heading "Checkout" [level=2, ref=e87]
+    - LabelText
+      - StaticText "Name "
+      - textbox "Name" [ref=e170]
+    - LabelText
+      - StaticText "Email "
+      - textbox "Email" [required, ref=e171]
+    - LabelText
+      - StaticText "Shipping "
+      - combobox "Shipping" [expanded=false, ref=e172]: Standard
+        - MenuListPopup
+          - option "Standard" [selected, ref=e173]
+          - option "Express" [ref=e174]
+          - option "Pickup" [ref=e175]
+    - checkbox "Gift wrap" [checked=false, ref=e88]
+    - button "Place order" [ref=e89]
+- contentinfo
+  - link "About" [ref=e67]
+  - link "Terms" [ref=e68]
+  - link "Privacy" [ref=e69]

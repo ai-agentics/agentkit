@@ -1,0 +1,26 @@
+- LayoutTable
+  - LayoutTableRow
+    - LayoutTableCell "Owner 👩💻"
+    - LayoutTableCell "View"
+      - button "View" [ref=e5] hint="in:Owner 👩\u{200d}💻"
+  - LayoutTableRow
+    - LayoutTableCell "Owner 👨🍳"
+    - LayoutTableCell "View"
+      - button "View" [ref=e6] hint="in:Owner 👨\u{200d}🍳"
+  - LayoutTableRow
+    - LayoutTableCell "Quote \"q\" and \\ back"
+    - LayoutTableCell "View"
+      - button "View" [ref=e7] hint="in:Quote \"q\" and \\ back"
+- textbox "Notes" [ref=e1]: A
+
+
+  - generic
+    - StaticText "A"
+    - LineBreak "\n"
+    - LineBreak "\n"
+    - LineBreak "\n"
+- button "After" [ref=e2]
+- generic "ctl\u0001x" [ref=e3] focusable [tabindex]
+  - StaticText "z"
+- button "multi line" [ref=e4]
+  - StaticText "m"

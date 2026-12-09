@@ -1,0 +1,46 @@
+name: CI
+
+# Portable checks only: they run the same on Linux and macOS and need no browser.
+# The bx browser suite has its own workflow (bx.yml).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+
+      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86  # v5
+
+      - name: ak and check tests
+        run: |
+          uv run --quiet --script tools/test_ak.py
+          uv run --quiet --script tools/test_check.py
+
+      - name: Lint skills, scan for personal data, check the catalogue
+        run: uv run --quiet --script tools/check.py
+
+      - name: Fresh install in a clean home
+        run: |
+          export HOME="$(mktemp -d)"
+          mkdir -p "$HOME/.claude"
+          sh install.sh
+          export PATH="$HOME/.local/bin:$PATH"
+          test -f "$HOME/.agents/skills/kabu-notify/SKILL.md"
+          test -f "$HOME/.claude/skills/kabu-notify/SKILL.md"
+          command -v kabu
+          ak doctor

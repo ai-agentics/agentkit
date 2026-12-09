@@ -1,0 +1,13 @@
+{
+  "name": "agentkit-setup",
+  "version": "0.1.0",
+  "description": "Install and use agentkit with Claude Code, GitHub Copilot CLI and pi: marketplace or full kit, where skills land, launch shims, your own skills, private overlays, secrets and troubleshooting.",
+  "author": {
+    "name": "ai-agentics"
+  },
+  "homepage": "https://github.com/ai-agentics/agentkit",
+  "repository": "https://github.com/ai-agentics/agentkit",
+  "license": "MIT",
+  "keywords": ["agentkit", "setup", "skills", "claude-code", "copilot", "pi"],
+  "skills": "./skills/"
+}

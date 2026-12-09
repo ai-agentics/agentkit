@@ -1,0 +1,9 @@
+- button "View" [ref=e5] hint="in:Owner 👩\u{200d}💻"
+- button "View" [ref=e6] hint="in:Owner 👨\u{200d}🍳"
+- button "View" [ref=e7] hint="in:Quote \"q\" and \\ back"
+- textbox "Notes" [ref=e1]: A
+
+
+- button "After" [ref=e2]
+- generic "ctl\u0001x" [ref=e3] focusable [tabindex]
+- button "multi line" [ref=e4]

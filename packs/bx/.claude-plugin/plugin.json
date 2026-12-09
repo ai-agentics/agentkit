@@ -1,0 +1,11 @@
+{
+  "name": "bx",
+  "version": "0.1.0",
+  "description": "bx: browser control for coding agents. Signed-in Chrome profiles per identity, one-call typed page reads, tab leases, human sign-in handoff, and performance audits (Lighthouse, traces).",
+  "author": {
+    "name": "ai-agentics"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/ai-agentics/agentkit",
+  "skills": "./skills/"
+}

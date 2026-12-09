@@ -1,0 +1,15 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["websockets>=15,<16"]
+# ///
+"""bx: identity-aware browser control plane. See SKILL.md and docs/spec.md."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+
+from bxlib.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

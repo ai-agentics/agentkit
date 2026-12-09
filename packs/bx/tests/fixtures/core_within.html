@@ -1,0 +1,8 @@
+<!doctype html><title>Within</title>
+<table><tr id="row-a"><td>Solo W</td><td>Paperback</td><td>Draft</td></tr>
+<tr id="row-b"><td>Solo W2</td><td>Paperback</td><td>Live</td></tr></table>
+<div id="host"></div>
+<script>
+const root = document.getElementById('host').attachShadow({mode: 'open'});
+root.innerHTML = '<div id="inner"><article>Deep Book<br>Paperback<br>Shadow status</article></div>';
+</script>
